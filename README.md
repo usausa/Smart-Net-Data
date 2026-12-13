@@ -41,7 +41,7 @@ var provider = selector.GetProvider("main");
 
 ### IDialect
 
-An abstraction interface that encapsulates database-specific behavior, including duplicate key detection and LIKE clause escaping.
+An abstraction interface that encapsulates database-specific behavior, including duplicate key detection, foreign key violation detection, and LIKE clause escaping.
 
 ```csharp
 // LIKE escaping
@@ -51,4 +51,7 @@ var suffix  = dialect.LikeEndWith("xyz");      // => "%xyz"
 
 // Duplicate key detection
 if (dialect.IsDuplicate(ex)) { /* handle duplicate */ }
+
+// Foreign key violation detection
+if (dialect.IsForeignKeyViolation(ex)) { /* handle foreign key violation */ }
 ```

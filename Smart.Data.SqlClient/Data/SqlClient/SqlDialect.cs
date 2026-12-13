@@ -15,6 +15,11 @@ public sealed partial class SqlDialect : IDialect
         return ex is SqlException { Number: 2627 or 2601 };
     }
 
+    public bool IsForeignKeyViolation(DbException ex)
+    {
+        return ex is SqlException { Number: 547 };
+    }
+
     public string LikeEscape(string value)
     {
         return LikeEscapeRegex().Replace(value, "[$0]");

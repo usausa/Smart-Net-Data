@@ -6,5 +6,7 @@ public interface IDialect
 {
     bool IsDuplicate(DbException ex);
 
+    bool IsForeignKeyViolation(DbException ex);
+
     string LikeEscape(string value);
 }
